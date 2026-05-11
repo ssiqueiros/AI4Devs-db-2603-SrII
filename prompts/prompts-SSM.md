@@ -148,3 +148,9 @@ Este archivo recoge el prompt original que dio origen al trabajo sobre `backend/
 > ```bash
 > docker exec lti-postgres psql -U LTIdbUser -d LTIdb -c "\dt"
 > ```
+
+---
+
+## 5. Prompt — Unicidad de aplicaciones (feedback de Rabbit)
+
+> Rabit me puso esto : Without a @@unique([positionId, candidateId]) (or a partial unique excluding withdrawn applications), the same candidate can be inserted N times against the same position, producing duplicate pipelines and skewing metrics. Add a unique constraint to enforce one application per candidate per position at the DB layer.

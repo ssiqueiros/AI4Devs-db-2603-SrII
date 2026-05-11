@@ -253,7 +253,7 @@ model Application {
   createdAt       DateTime          @default(now())
   updatedAt       DateTime          @updatedAt
 
-  @@index([positionId])      // FK lookup: applications by position
+  @@unique([positionId, candidateId]) // one application per candidate per position (also serves FK lookups by positionId)
   @@index([candidateId])     // FK lookup: applications by candidate
   @@index([status])          // filter by pipeline stage
   @@index([applicationDate]) // sort/filter by application date in dashboards
